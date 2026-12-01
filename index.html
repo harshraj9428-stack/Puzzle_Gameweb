@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <title>ArrowDrift — Arrow Escape Puzzle Game | Official Android APK</title>
+  <meta name="description" content="Download ArrowDrift APK for Android (com.fiffy.arrow_puzzle). Untangle the grid and clear every arrow across 3,000+ deterministic Kotlin & Jetpack Compose puzzles." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Modular Scripts (deferred, dependency order) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data/puzzles.js"></script>
+  <script defer src="js/data/shaped-boards.js"></script>
+  <script defer src="js/core/audio.js"></script>
+  <script defer src="js/core/canvas-renderer.js"></script>
+  <script defer src="js/modules/navigation.js"></script>
+  <script defer src="js/modules/download.js"></script>
+  <script defer src="js/modules/hero-bg.js"></script>
+  <script defer src="js/modules/hero-game.js"></script>
+  <script defer src="js/modules/shaped-showcase.js"></script>
+  <script defer src="js/modules/theme-studio.js"></script>
+  <script defer src="js/modules/daily-challenge.js"></script>
+  <script defer src="js/modules/soundboard.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+
+  <!-- ==================== 1. FLOATING GLASS NAVIGATION BAR ==================== -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 17V10.5C5 9.12 6.12 8 7.5 8H11" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 5.5L12 8L9.5 10.5" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 19H16.5C17.88 19 19 17.88 19 16.5V12.5" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.5 14L19 11.5L21.5 14" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6" r="2.2" fill="#E05A47"/>
+          </svg>
+        </span>
+        <span>ArrowDrift</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#shaped-boards">Shaped Boards</a>
+        <a href="#progression">Progression</a>
+        <a href="#download">How to Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="app-release.apk" download="ArrowDrift-v1.0.0-release.apk" class="nav-cta" data-download-apk>
+          <span>Download APK</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+          </svg>
+        </a>
+        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <a href="#features">Features</a>
+      <a href="#shaped-boards">Shaped Boards</a>
+      <a href="#progression">Progression</a>
+      <a href="#download">How to Install</a>
+    </nav>
+  </div>
+
+  <!-- ==================== 2. CINEMATIC HERO SECTION ==================== -->
+  <main>
+    <section class="hero">
+      <canvas id="heroBgCanvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- LEFT HERO COLUMN -->
+          <div>
+            <div class="hero-badge reveal stagger-1">
+              <span class="pulse-dot"></span>
+              <span>v1.0 Release • Kotlin &amp; Jetpack Compose • Android 8.1+</span>
+            </div>
+
+            <h1 class="hero-title reveal stagger-2">
+              Untangle the Grid.<br />
+              <span class="gradient-ink">Clear Every Arrow.</span>
+              <span class="inline-arrow-accent" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                  <path d="M8 32V18C8 13.58 11.58 10 16 10H32" stroke="#E05A47" stroke-width="3.6" stroke-linecap="round"/>
+                  <path d="M25 4L33 10L25 16" stroke="#E05A47" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-sub reveal stagger-3">
+              Tap arrows whose forward exit path is unobstructed. Navigate crisp <strong>90° bends</strong>, handcrafted <strong>shaped silhouettes</strong>, and <strong>3,000+ deterministic puzzles</strong>—engineered natively for Android, 100% offline.
+            </p>
+
+            <div class="hero-actions reveal stagger-4">
+              <a href="app-release.apk" download="ArrowDrift-v1.0.0-release.apk" class="btn-primary" data-download-apk>
+                <svg class="dl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+                </svg>
+                <span>
+                  Download APK
+                  <span class="btn-sub">Android 8.1+ • 1.52 MB • v1.0.0</span>
+                </span>
+              </a>
+
+              <button type="button" class="btn-secondary" id="heroPlayDemoBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--terracotta)" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span>Play Interactive Demo</span>
+              </button>
+            </div>
+
+            <div class="hero-stats reveal stagger-5">
+              <div class="stat-item">
+                <span class="stat-val">3,000+</span>
+                <span class="stat-lbl">Deterministic Levels</span>
+              </div>
+              <div class="stat-div"></div>
+              <div class="stat-item">
+                <span class="stat-val">6</span>
+                <span class="stat-lbl">Shaped Boards</span>
+              </div>
+              <div class="stat-div"></div>
+              <div class="stat-item">
+                <span class="stat-val">100%</span>
+                <span class="stat-lbl">Offline Ready</span>
+              </div>
+              <div class="stat-div"></div>
+              <div class="stat-item">
+                <span class="stat-val">0</span>
+                <span class="stat-lbl">Ads or Tracking</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT HERO COLUMN: SCULPTED ANDROID PHONE + LIVE PLAYABLE DEMO -->
+          <div class="phone-stage reveal stagger-3" id="phoneStage">
+            <div class="phone-tilt-wrap" id="phoneTiltWrap">
+
+              <div class="kinetic-badge kb-1">
+                <span class="badge-dot badge-dot-amber">★</span>
+                <span>3-Star Clear ★★★</span>
+              </div>
+              <div class="kinetic-badge kb-2">
+                <span class="badge-dot badge-dot-cobalt">♪</span>
+                <span>Combo ×4 • 880 Hz</span>
+              </div>
+              <div class="kinetic-badge kb-3">
+                <span class="badge-dot badge-dot-teal">◈</span>
+                <span>Daily Streak • Active</span>
+              </div>
+
+              <div class="phone-frame">
+                <div class="phone-speaker"><span></span><span></span></div>
+
+                <div class="phone-screen">
+                  <div class="phone-hud-top">
+                    <div class="hud-level-group">
+                      <div class="hud-level-row">
+                        <span class="hud-level-name" id="hudLevelName">Level 4 • Classic</span>
+                        <span class="hud-mode-tag" id="hudModeTag">AUTO DEMO</span>
+                      </div>
+                      <span class="hud-remaining" id="hudRemaining">7 arrows left</span>
+                    </div>
+                    <div class="hud-hearts" id="hudHearts" aria-label="Lives"></div>
+                  </div>
+
+                  <div class="hud-progress-track">
+                    <div class="hud-progress-fill" id="hudProgressFill"></div>
+                  </div>
+
+                  <div class="phone-canvas-box">
+                    <canvas id="heroGameCanvas" aria-label="Interactive ArrowDrift puzzle grid"></canvas>
+
+                    <div class="phone-overlay" id="phoneOverlay">
+                      <div class="overlay-stars" id="overlayStars"></div>
+                      <div class="overlay-title" id="overlayTitle">Level Cleared!</div>
+                      <div class="overlay-sub" id="overlaySub">3 Stars • Zero mistakes</div>
+                      <button type="button" class="overlay-btn" id="overlayBtn">Next Puzzle</button>
+                    </div>
+                  </div>
+
+                  <div class="phone-status" id="phoneStatus">Watching live gameplay — tap any arrow to play!</div>
+
+                  <div class="phone-hud-bottom">
+                    <button type="button" class="hud-tool-btn" id="btnHeroUndo" title="Undo">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
+                      <span>Undo</span>
+                    </button>
+                    <button type="button" class="hud-tool-btn" id="btnHeroHint" title="Hint">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.66 17h4.68M12 3v1m6.36 1.64l-.7.7M21 12h-1M4 12H3m3.34-5.66l-.7-.7m2.83 9.9a5 5 0 117.07 0l-.55.55A3.37 3.37 0 0014 18.47V19a2 2 0 11-4 0v-.53c0-.9-.36-1.75-.99-2.39l-.55-.55z"/></svg>
+                      <span>Hint</span>
+                    </button>
+                    <button type="button" class="hud-tool-btn" id="btnHeroGuides" title="Sightlines">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.46 12C3.73 7.94 7.52 5 12 5s8.27 2.94 9.54 7c-1.27 4.06-5.06 7-9.54 7s-8.27-2.94-9.54-7z"/></svg>
+                      <span>Guides</span>
+                    </button>
+                    <button type="button" class="hud-tool-btn active" id="btnHeroSound" title="Audio">
+                      <svg id="heroSoundOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.08M18.36 5.64a9 9 0 010 12.72M5.59 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.59l4.7-4.71C10.92 3.66 12 4.11 12 5v14c0 .89-1.08 1.34-1.71.71L5.59 15z"/></svg>
+                      <svg id="heroSoundOff" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.59 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.59l4.7-4.71C10.92 3.66 12 4.11 12 5v14c0 .89-1.08 1.34-1.71.71L5.59 15zM17 14l4-4m0 4l-4-4"/></svg>
+                      <span>Sound</span>
+                    </button>
+                    <button type="button" class="hud-tool-btn" id="btnHeroReset" title="Restart">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.58m15.36 2A8 8 0 004.58 9m0 0H9m11 11v-5h-.58m0 0a8 8 0 01-15.36-2m15.36 2H15"/></svg>
+                      <span>Reset</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="phone-home-bar"></div>
+              </div>
+            </div>
+
+            <div class="phone-controls-bar">
+              <div class="mode-switcher" role="tablist" aria-label="Demo Mode">
+                <button type="button" class="mode-pill-btn active" id="btnModeAuto">Watch Demo</button>
+                <button type="button" class="mode-pill-btn" id="btnModePlay">Play Yourself</button>
+              </div>
+
+              <div class="level-pills" role="group" aria-label="Select Sample Level">
+                <button type="button" class="level-pill-btn active" data-hero-level="0">Lv 4</button>
+                <button type="button" class="level-pill-btn" data-hero-level="1">Lv 12</button>
+                <button type="button" class="level-pill-btn" data-hero-level="2">Lv 15</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INFINITE KINETIC FEATURE MARQUEE ==================== -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>Smooth Bezier Arrows</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-teal"></span>Deterministic Reverse-Construction</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-terracotta"></span>6 Shaped Silhouettes</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-amber"></span>Wong Colorblind Palette</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>PCM Synthesized Audio</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-teal"></span>Waveform Haptics</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-terracotta"></span>3.5× Pinch-to-Zoom</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-amber"></span>Daily Seeded Challenges</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>Smooth Bezier Arrows</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-teal"></span>Deterministic Reverse-Construction</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-terracotta"></span>6 Shaped Silhouettes</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-amber"></span>Wong Colorblind Palette</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>PCM Synthesized Audio</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-teal"></span>Waveform Haptics</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-terracotta"></span>3.5× Pinch-to-Zoom</span>
+          <span class="marquee-item"><span class="marquee-dot marquee-dot-amber"></span>Daily Seeded Challenges</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. "HOW IT PLAYS" — 3 MECHANICS CARDS ==================== -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Pure Spatial Logic</span>
+          <h2 class="section-title">How ArrowDrift Plays.</h2>
+          <p class="section-desc">Zero timers, zero guesswork. Every board is verified by a greedy solver so there is always a clean logical path out.</p>
+        </div>
+
+        <div class="mechanics-grid">
+          <div class="mech-card reveal stagger-1">
+            <div class="mech-visual">
+              <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
+                <g fill="#CBD5E1">
+                  <circle cx="30" cy="30" r="2.5"/><circle cx="75" cy="30" r="2.5"/><circle cx="120" cy="30" r="2.5"/><circle cx="165" cy="30" r="2.5"/><circle cx="200" cy="30" r="2.5"/>
+                  <circle cx="30" cy="60" r="2.5"/><circle cx="75" cy="60" r="2.5"/><circle cx="120" cy="60" r="2.5"/><circle cx="165" cy="60" r="2.5"/><circle cx="200" cy="60" r="2.5"/>
+                  <circle cx="30" cy="90" r="2.5"/><circle cx="75" cy="90" r="2.5"/><circle cx="120" cy="90" r="2.5"/><circle cx="165" cy="90" r="2.5"/><circle cx="200" cy="90" r="2.5"/>
+                </g>
+                <line x1="92" y1="60" x2="210" y2="60" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 6" class="anim-ray" opacity="0.65"/>
+                <path d="M30 90V68C30 63.58 33.58 60 38 60H84" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+                <polygon points="94,60 79,51 79,69" fill="#0F172A"/>
+              </svg>
+            </div>
+            <h3>1. Trace the Exit Ray</h3>
+            <p>Every arrow projects an invisible ray straight ahead from its head to the board edge. If every cell along that ray is empty, the arrow is free to glide out.</p>
+          </div>
+
+          <div class="mech-card reveal stagger-2">
+            <div class="mech-visual">
+              <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
+                <g fill="#CBD5E1">
+                  <circle cx="45" cy="30" r="2.5"/><circle cx="95" cy="30" r="2.5"/><circle cx="145" cy="30" r="2.5"/><circle cx="185" cy="30" r="2.5"/>
+                  <circle cx="45" cy="65" r="2.5"/><circle cx="95" cy="65" r="2.5"/><circle cx="145" cy="65" r="2.5"/><circle cx="185" cy="65" r="2.5"/>
+                  <circle cx="45" cy="95" r="2.5"/><circle cx="95" cy="95" r="2.5"/><circle cx="145" cy="95" r="2.5"/><circle cx="185" cy="95" r="2.5"/>
+                </g>
+                <g class="anim-blocker">
+                  <path d="M95 30H145" stroke="#0D9488" stroke-width="7" stroke-linecap="round"/>
+                  <polygon points="156,30 141,21 141,39" fill="#0D9488"/>
+                </g>
+                <g class="anim-follower">
+                  <path d="M45 95H87C91.42 95 95 91.42 95 87V65" stroke="#2563EB" stroke-width="7" stroke-linecap="round"/>
+                  <polygon points="95,54 86,69 104,69" fill="#2563EB"/>
+                </g>
+              </svg>
+            </div>
+            <h3>2. Untangle 90° Bends &amp; Chains</h3>
+            <p>L-shaped and U-shaped arrows interlock in multi-layer blocking chains. Clear outer blockers first to unlock trapped arrows underneath.</p>
+          </div>
+
+          <div class="mech-card reveal stagger-3">
+            <div class="mech-visual">
+              <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
+                <rect x="28" y="22" width="164" height="76" rx="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)"/>
+                <g transform="translate(65, 52)" class="anim-star-1">
+                  <path d="M0 -14L4.2 -4.5L14.5 -3.4L6.8 3.6L9 13.8L0 8.6L-9 13.8L-6.8 3.6L-14.5 -3.4L-4.2 -4.5Z" fill="#D97706"/>
+                </g>
+                <g transform="translate(110, 48)" class="anim-star-2">
+                  <path d="M0 -17L5.1 -5.5L17.5 -4.1L8.2 4.3L10.8 16.6L0 10.4L-10.8 16.6L-8.2 4.3L-17.5 -4.1L-5.1 -5.5Z" fill="#D97706"/>
+                </g>
+                <g transform="translate(155, 52)" class="anim-star-3">
+                  <path d="M0 -14L4.2 -4.5L14.5 -3.4L6.8 3.6L9 13.8L0 8.6L-9 13.8L-6.8 3.6L-14.5 -3.4L-4.2 -4.5Z" fill="#D97706"/>
+                </g>
+                <text x="110" y="84" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">0 MISTAKES • 0 HINTS</text>
+              </svg>
+            </div>
+            <h3>3. Precision Tools &amp; 3-Star Runs</h3>
+            <p>Use <strong>Undo</strong>, pulsing <strong>Hints</strong>, and dashed <strong>Sightlines</strong> on dense grids—or clear all arrows across 3 lives with zero mistakes to claim 3 stars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE SHAPED BOARDS SHOWCASE ==================== -->
+    <section id="shaped-boards" class="section section-alt">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Every 4th Level From Level 7+</span>
+          <h2 class="section-title">6 Handcrafted Shaped Silhouettes.</h2>
+          <p class="section-desc">Break out of standard rectangles. Shaped boards carve negative space directly into the grid, creating fresh tactical corridors.</p>
+        </div>
+
+        <div class="shaped-layout reveal">
+          <div>
+            <div class="shape-tabs" id="shapeTabs"></div>
+            <p id="shapeDesc" class="shape-desc">
+              Select any silhouette to inspect its grid geometry and watch arrows untangle out of the shape.
+            </p>
+            <p class="shape-tip">Tip: Click arrows directly on the board or press Animate Clear.</p>
+          </div>
+
+          <div class="shaped-stage-card">
+            <div class="shaped-stage-header">
+              <div>
+                <span id="shapedTitle" class="shaped-stage-title">Padlock Silhouette</span>
+                <div class="shaped-stage-sub">7×7 Architectural Mask</div>
+              </div>
+              <button type="button" class="btn-animate-clear" id="animateShapedBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span>Animate Clear</span>
+              </button>
+            </div>
+            <div class="shaped-canvas-wrap">
+              <canvas id="shapedBoardCanvas" aria-label="Interactive shaped silhouette puzzle board"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. LIVE THEME STUDIO + DAILY CHALLENGE + SOUNDBOARD BENTO ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Crafted For Comfort</span>
+          <h2 class="section-title">Themes, Daily Seeds &amp; Synthesized Audio.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card reveal stagger-1">
+            <h3 class="bento-heading">Theme &amp; Accessibility Studio</h3>
+            <p class="bento-copy">
+              Switch instantly between crisp Light Board, night-ready Dark Board, and the high-contrast Wong Colorblind Palette.
+            </p>
+
+            <div class="segmented-control" id="themeSwitcher">
+              <button type="button" class="seg-btn active" data-theme="light">Light Board</button>
+              <button type="button" class="seg-btn" data-theme="dark">Dark Board</button>
+              <button type="button" class="seg-btn" data-theme="wong">Wong Colorblind</button>
+            </div>
+
+            <div class="studio-canvas-wrap" id="studioCanvasWrap">
+              <canvas id="themeStudioCanvas" aria-label="Theme preview canvas"></canvas>
+            </div>
+
+            <div class="studio-controls">
+              <label class="zoom-control">
+                <span>Zoom: <strong id="zoomValLabel">1.0×</strong></span>
+                <input type="range" id="studioZoomSlider" min="1" max="2.5" step="0.1" value="1" />
+              </label>
+              <button type="button" class="seg-btn seg-btn-outline" id="studioGuidesBtn">
+                Sightlines: Off
+              </button>
+            </div>
+          </div>
+
+          <div class="bento-card bento-card-daily reveal stagger-2">
+            <div>
+              <div class="daily-seed-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span id="dailySeedText">Today's Deterministic Seed</span>
+              </div>
+              <h3 class="bento-heading">Daily Challenge &amp; Streaks</h3>
+              <p class="bento-copy">
+                Each calendar day maps deterministically via a salted seed to a unique puzzle in <code class="code-inline">100..2599</code>. Build consecutive streaks without altering campaign progress.
+              </p>
+
+              <div class="calendar-strip" id="dailyCalendarStrip"></div>
+            </div>
+
+            <div class="daily-footer">
+              <span class="daily-streak-val">STREAK READY</span>
+              <button type="button" class="daily-play-btn" id="playDailySeedBtn">
+                <span>Play Today's Seed</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bento-card bento-full reveal stagger-3">
+            <div class="soundboard-layout">
+              <div>
+                <span class="eyebrow eyebrow-tight">22,050 Hz PCM Synthesis</span>
+                <h3 class="bento-heading">Real-Time Synthesized Audio &amp; Waveform Haptics</h3>
+                <p class="bento-copy">
+                  Zero bloated MP3 assets. ArrowDrift synthesizes every rising tap sweep, blocked buzz, and win arpeggio mathematically—test the exact Web Audio tones below:
+                </p>
+                <div class="sound-buttons">
+                  <button type="button" class="sound-btn" data-sound="tap">
+                    <span style="color:var(--cobalt);">▶</span> Test Tap Sweep (440→880Hz)
+                  </button>
+                  <button type="button" class="sound-btn" data-sound="fail">
+                    <span style="color:var(--terracotta);">▶</span> Test Blocked Buzz (180→120Hz)
+                  </button>
+                  <button type="button" class="sound-btn" data-sound="win">
+                    <span style="color:var(--teal);">▶</span> Test Win Arpeggio (C5–C6)
+                  </button>
+                </div>
+              </div>
+              <div class="waveform-box">
+                <canvas id="waveformCanvas" aria-label="Live audio waveform visualizer"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. DIFFICULTY & PROGRESSION CURVE ==================== -->
+    <section id="progression" class="section section-alt">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Levels 1 to 3,000+</span>
+          <h2 class="section-title">A Difficulty Curve That Respects Your Mind.</h2>
+          <p class="section-desc">Grid dimensions, arrow length, bend probability, and dependency depth scale smoothly from your first tap to 14×14 Master labyrinths.</p>
+        </div>
+
+        <div class="progression-grid">
+          <div class="prog-step reveal stagger-1">
+            <div>
+              <div class="prog-range">LV 1 – 5</div>
+              <div class="prog-size">5×5</div>
+              <div class="prog-name">Starter</div>
+              <p class="prog-desc">Max length 2, 15% bends, depth 1. Learn exit-ray intuition effortlessly.</p>
+            </div>
+            <div class="prog-bar"><span class="prog-bar-20"></span></div>
+          </div>
+
+          <div class="prog-step reveal stagger-2">
+            <div>
+              <div class="prog-range">LV 6 – 30</div>
+              <div class="prog-size">6×6 – 7×7</div>
+              <div class="prog-name">Explorer</div>
+              <p class="prog-desc">L-bends introduced (25%), depth 2–3, first shaped silhouettes appear.</p>
+            </div>
+            <div class="prog-bar"><span class="prog-bar-40"></span></div>
+          </div>
+
+          <div class="prog-step reveal stagger-3">
+            <div>
+              <div class="prog-range">LV 31 – 100</div>
+              <div class="prog-size">8×8 – 10×10</div>
+              <div class="prog-name">Strategist</div>
+              <p class="prog-desc">Deeper 4-layer blocking chains and 4-cell winding arrows.</p>
+            </div>
+            <div class="prog-bar"><span class="prog-bar-62"></span></div>
+          </div>
+
+          <div class="prog-step reveal stagger-4">
+            <div>
+              <div class="prog-range">LV 101 – 500</div>
+              <div class="prog-size">11×11 – 13×13</div>
+              <div class="prog-name">Expert</div>
+              <p class="prog-desc">U-bends, dense grids, 5-cell arrows, and 3.5× pinch-to-zoom.</p>
+            </div>
+            <div class="prog-bar"><span class="prog-bar-82"></span></div>
+          </div>
+
+          <div class="prog-step reveal stagger-5">
+            <div>
+              <div class="prog-range">LV 501 – 3,000+</div>
+              <div class="prog-size">14×14</div>
+              <div class="prog-name">Master</div>
+              <p class="prog-desc">44+ interlocking arrows with 6+ dependency depth for true puzzle pros.</p>
+            </div>
+            <div class="prog-bar"><span class="prog-bar-100"></span></div>
+          </div>
+        </div>
+
+        <div class="relief-callout reveal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span><strong>Relief Levels:</strong> Every 5th level automatically eases arrow density by 35% for satisfying rhythm and pacing.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PREMIUM APK DOWNLOAD HUB & 3-STEP INSTALL GUIDE ==================== -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-hub-card reveal">
+          <div class="download-top">
+            <div class="download-app-id">
+              <div class="app-icon-lg" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 17V10.5C5 9.12 6.12 8 7.5 8H11" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9.5 5.5L12 8L9.5 10.5" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12.5 19H16.5C17.88 19 19 17.88 19 16.5V12.5" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16.5 14L19 11.5L21.5 14" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="17.5" cy="6" r="2.2" fill="#E05A47"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="download-title">
+                  ArrowDrift — Release APK
+                  <span class="version-badge">v1.0.0</span>
+                </h2>
+                <div class="pkg-mono">com.fiffy.arrow_puzzle • Signed Release Build (1.52 MB)</div>
+              </div>
+            </div>
+
+            <a href="app-release.apk" download="ArrowDrift-v1.0.0-release.apk" class="btn-primary" data-download-apk>
+              <svg class="dl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+              </svg>
+              <span>
+                Download ArrowDrift APK
+                <span class="btn-sub">app-release.apk • 1.52 MB Direct Download</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <div class="spec-lbl">Compatibility</div>
+              <div class="spec-val">Android 8.1+ (API 27–36)</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-lbl">Architecture</div>
+              <div class="spec-val">Kotlin + Jetpack Compose</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-lbl">Permissions</div>
+              <div class="spec-val">Only VIBRATE Permission</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-lbl">Optimization</div>
+              <div class="spec-val">R8 Minified • 1.52 MB</div>
+            </div>
+          </div>
+
+          <div class="download-bottom">
+            <button type="button" class="sha-badge" id="copyShaBtn" title="Click to copy full SHA-256 checksum">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span id="shaDisplayText">SHA-256 Verified • 1.52 MB</span>
+              <span class="sha-copy-tag" data-sha-status>Copy SHA-256</span>
+            </button>
+            <span class="download-note">Zero ads, zero account required, zero background telemetry.</span>
+          </div>
+        </div>
+
+        <div class="install-steps">
+          <div class="install-step reveal stagger-1">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Download the APK</h4>
+              <p>Tap the button above to save <code class="code-inline">app-release.apk</code> directly to your Android device.</p>
+            </div>
+          </div>
+          <div class="install-step reveal stagger-2">
+            <div class="step-num step-num-teal">2</div>
+            <div>
+              <h4>Allow Unknown Apps</h4>
+              <p>Open the file from your Downloads. If prompted, tap <strong>Settings</strong> and allow installs from your browser.</p>
+            </div>
+          </div>
+          <div class="install-step reveal stagger-3">
+            <div class="step-num step-num-terracotta">3</div>
+            <div>
+              <h4>Install &amp; Untangle</h4>
+              <p>Tap <strong>Install</strong> and launch ArrowDrift from your home screen—zero login, 100% offline ready.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. CLEAN EDITORIAL FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand brand-sm">
+          <span class="brand-icon brand-icon-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17V10.5C5 9.12 6.12 8 7.5 8H11" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M9.5 5.5L12 8L9.5 10.5" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5 19H16.5C17.88 19 19 17.88 19 16.5V12.5" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="17.5" cy="6" r="2.2" fill="#E05A47"/>
+            </svg>
+          </span>
+          <span>ArrowDrift</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#shaped-boards">Shaped Boards</a>
+          <a href="#progression">Progression</a>
+          <a href="app-release.apk" download="ArrowDrift-v1.0.0-release.apk" data-download-apk>Download APK</a>
+        </div>
+
+        <div>Built natively with Kotlin &amp; Jetpack Compose • &copy; 2026 ArrowDrift</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DOWNLOAD CONFIRMATION TOAST ==================== -->
+  <div class="dl-toast" id="dlToast" role="status" aria-live="polite">
+    <div class="dl-toast-head">
+      <span class="dl-toast-title" id="dlToastTitle">Preparing ArrowDrift APK...</span>
+      <span class="dl-toast-pct" id="dlToastPct">0%</span>
+    </div>
+    <p class="dl-toast-sub" id="dlToastSub">app-release.apk • com.fiffy.arrow_puzzle</p>
+    <a class="dl-toast-link" id="dlToastFallback" href="app-release.apk" download="ArrowDrift-v1.0.0-release.apk">If download didn't start, click here</a>
+    <div class="dl-toast-bar">
+      <div class="dl-toast-fill" id="dlToastFill"></div>
+    </div>
+  </div>
+
+</body>
+</html>

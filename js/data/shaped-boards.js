@@ -1,0 +1,133 @@
+/* =========================================================================
+   6 HANDCRAFTED SHAPED SILHOUETTES (7x7 MASKS & VERIFIED SOLVABLE ARROWS)
+   ========================================================================= */
+window.ArrowDrift = window.ArrowDrift || {};
+
+window.ArrowDrift.SHAPED_DATA = {
+  PADLOCK: {
+    title: 'Padlock Silhouette',
+    desc: 'A narrow shackle arch above a dense rectangular lock body—clear the outer rim to unlock the core.',
+    mask: [
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 1, 0, 0, 0, 1, 0],
+      [0, 1, 0, 0, 0, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 1, 1, 0],
+    ],
+    arrows: [
+      { id: 'p1', cells: [{ r: 0, c: 2 }, { r: 0, c: 3 }, { r: 0, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'p2', cells: [{ r: 3, c: 1 }, { r: 3, c: 0 }], dir: 'LEFT', color: '#0D9488' },
+      { id: 'p3', cells: [{ r: 3, c: 5 }, { r: 3, c: 6 }], dir: 'RIGHT', color: '#E05A47' },
+      { id: 'p4', cells: [{ r: 5, c: 3 }, { r: 6, c: 3 }], dir: 'DOWN', color: '#0F172A' },
+      { id: 'p5', cells: [{ r: 4, c: 2 }, { r: 4, c: 3 }, { r: 4, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'p6', cells: [{ r: 5, c: 2 }, { r: 5, c: 1 }], dir: 'LEFT', color: '#0D9488' },
+    ],
+  },
+  DIAMOND: {
+    title: 'Diamond Silhouette',
+    desc: 'Four tapered corners funnel exit rays outward in all directions—ideal for high-combo cascades.',
+    mask: [
+      [0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 1, 1, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0],
+    ],
+    arrows: [
+      { id: 'd1', cells: [{ r: 1, c: 3 }, { r: 0, c: 3 }], dir: 'UP', color: '#2563EB' },
+      { id: 'd2', cells: [{ r: 3, c: 1 }, { r: 3, c: 0 }], dir: 'LEFT', color: '#0D9488' },
+      { id: 'd3', cells: [{ r: 3, c: 5 }, { r: 3, c: 6 }], dir: 'RIGHT', color: '#E05A47' },
+      { id: 'd4', cells: [{ r: 5, c: 3 }, { r: 6, c: 3 }], dir: 'DOWN', color: '#0F172A' },
+      { id: 'd5', cells: [{ r: 2, c: 2 }, { r: 2, c: 3 }, { r: 2, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'd6', cells: [{ r: 4, c: 4 }, { r: 4, c: 3 }, { r: 4, c: 2 }], dir: 'LEFT', color: '#0D9488' },
+    ],
+  },
+  HOLLOW_RING: {
+    title: 'Hollow Ring Silhouette',
+    desc: 'An open central void forces bent arrows to wrap around the perimeter track.',
+    mask: [
+      [0, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 1, 1, 0],
+    ],
+    arrows: [
+      { id: 'h1', cells: [{ r: 0, c: 2 }, { r: 0, c: 3 }, { r: 0, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'h2', cells: [{ r: 2, c: 0 }, { r: 3, c: 0 }, { r: 4, c: 0 }], dir: 'DOWN', color: '#0D9488' },
+      { id: 'h3', cells: [{ r: 4, c: 6 }, { r: 3, c: 6 }, { r: 2, c: 6 }], dir: 'UP', color: '#E05A47' },
+      { id: 'h4', cells: [{ r: 6, c: 4 }, { r: 6, c: 3 }, { r: 6, c: 2 }], dir: 'LEFT', color: '#0F172A' },
+      { id: 'h5', cells: [{ r: 1, c: 2 }, { r: 1, c: 1 }], dir: 'LEFT', color: '#2563EB' },
+      { id: 'h6', cells: [{ r: 5, c: 4 }, { r: 5, c: 5 }], dir: 'RIGHT', color: '#0D9488' },
+    ],
+  },
+  CROSS: {
+    title: 'Cross Silhouette',
+    desc: 'Four symmetrical wings converge at a contested central intersection.',
+    mask: [
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+    ],
+    arrows: [
+      { id: 'c1', cells: [{ r: 1, c: 3 }, { r: 0, c: 3 }], dir: 'UP', color: '#2563EB' },
+      { id: 'c2', cells: [{ r: 3, c: 1 }, { r: 3, c: 0 }], dir: 'LEFT', color: '#0D9488' },
+      { id: 'c3', cells: [{ r: 3, c: 5 }, { r: 3, c: 6 }], dir: 'RIGHT', color: '#E05A47' },
+      { id: 'c4', cells: [{ r: 5, c: 3 }, { r: 6, c: 3 }], dir: 'DOWN', color: '#0F172A' },
+      { id: 'c5', cells: [{ r: 2, c: 2 }, { r: 2, c: 3 }, { r: 2, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'c6', cells: [{ r: 4, c: 4 }, { r: 4, c: 3 }, { r: 4, c: 2 }], dir: 'LEFT', color: '#0D9488' },
+    ],
+  },
+  HOURGLASS: {
+    title: 'Hourglass Silhouette',
+    desc: 'A single-cell choke point at the center tests your planning between top and bottom chambers.',
+    mask: [
+      [1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 1, 1, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+    ],
+    arrows: [
+      { id: 'g1', cells: [{ r: 0, c: 1 }, { r: 0, c: 0 }], dir: 'LEFT', color: '#2563EB' },
+      { id: 'g2', cells: [{ r: 0, c: 5 }, { r: 0, c: 6 }], dir: 'RIGHT', color: '#0D9488' },
+      { id: 'g3', cells: [{ r: 6, c: 1 }, { r: 6, c: 0 }], dir: 'LEFT', color: '#E05A47' },
+      { id: 'g4', cells: [{ r: 6, c: 5 }, { r: 6, c: 6 }], dir: 'RIGHT', color: '#0F172A' },
+      { id: 'g5', cells: [{ r: 1, c: 2 }, { r: 1, c: 3 }, { r: 1, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'g6', cells: [{ r: 5, c: 4 }, { r: 5, c: 3 }, { r: 5, c: 2 }], dir: 'LEFT', color: '#0D9488' },
+    ],
+  },
+  ARCH: {
+    title: 'Arch Silhouette',
+    desc: 'Two tall architectural pillars supporting a curved lintel above.',
+    mask: [
+      [0, 0, 1, 1, 1, 0, 0],
+      [0, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 1, 1],
+    ],
+    arrows: [
+      { id: 'a1', cells: [{ r: 0, c: 2 }, { r: 0, c: 3 }, { r: 0, c: 4 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'a2', cells: [{ r: 4, c: 0 }, { r: 5, c: 0 }, { r: 6, c: 0 }], dir: 'DOWN', color: '#0D9488' },
+      { id: 'a3', cells: [{ r: 4, c: 6 }, { r: 5, c: 6 }, { r: 6, c: 6 }], dir: 'DOWN', color: '#E05A47' },
+      { id: 'a4', cells: [{ r: 2, c: 1 }, { r: 2, c: 0 }], dir: 'LEFT', color: '#0F172A' },
+      { id: 'a5', cells: [{ r: 2, c: 5 }, { r: 2, c: 6 }], dir: 'RIGHT', color: '#2563EB' },
+      { id: 'a6', cells: [{ r: 1, c: 2 }, { r: 1, c: 3 }, { r: 1, c: 4 }], dir: 'RIGHT', color: '#0D9488' },
+    ],
+  },
+};
