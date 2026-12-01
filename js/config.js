@@ -5,7 +5,7 @@ window.ArrowDrift = window.ArrowDrift || {};
 
 window.ArrowDrift.CONFIG = {
   apkUrl: 'app-release.apk',
-  apkFileName: 'ArrowDrift-v1.0.0-release.apk',
+  apkFileName: 'app-release.apk',
   apkVersion: '1.0.0',
   packageId: 'com.fiffy.arrow_puzzle',
   apkSizeBytes: 1592008,

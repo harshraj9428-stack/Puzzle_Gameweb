@@ -12,7 +12,8 @@ window.ArrowDrift.Canvas = (() => {
    */
   function setupHiDPI(canvas) {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const targetW = Math.max(1, Math.round(rect.width * dpr));
     const targetH = Math.max(1, Math.round(rect.height * dpr));
 
@@ -24,6 +25,20 @@ window.ArrowDrift.Canvas = (() => {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w: rect.width, h: rect.height };
+  }
+
+  function observeVisibility(element, onChange) {
+    if (!element || !('IntersectionObserver' in window)) {
+      onChange(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => onChange(entry.isIntersecting));
+      },
+      { rootMargin: '120px 0px', threshold: 0 }
+    );
+    obs.observe(element);
   }
 
   function isCoarsePointer() {
@@ -104,6 +119,7 @@ window.ArrowDrift.Canvas = (() => {
 
   return {
     setupHiDPI,
+    observeVisibility,
     isCoarsePointer,
     drawRoundedArrow,
     isArrowFree,

@@ -1,5 +1,5 @@
 /* =========================================================================
-   INTERACTIVE 6 SHAPED BOARDS SHOWCASE (CLICKABLE + ANIMATE CLEAR)
+   INTERACTIVE 6 SHAPED BOARDS SHOWCASE (ON-DEMAND RENDERING)
    ========================================================================= */
 window.ArrowDrift = window.ArrowDrift || {};
 
@@ -15,7 +15,7 @@ window.ArrowDrift.ShapedShowcase = (() => {
   let shapedAnimating = [];
   let shapedShake = null;
   let clearTimer = null;
-  let rafStarted = false;
+  let rafId = null;
 
   function getLayout() {
     const gridSize = Math.min(sW, sH) * 0.84;
@@ -25,12 +25,19 @@ window.ArrowDrift.ShapedShowcase = (() => {
     return { gridSize, cell, ox, oy };
   }
 
+  function requestDraw() {
+    if (!rafId && sCtx) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
   function resize() {
     if (!canvas) return;
     const res = Canvas.setupHiDPI(canvas);
     sCtx = res.ctx;
     sW = res.w;
     sH = res.h;
+    requestDraw();
   }
 
   function selectBoard(key) {
@@ -48,6 +55,7 @@ window.ArrowDrift.ShapedShowcase = (() => {
     shapedArrows = data.arrows.map((a) => ({ ...a, cells: a.cells.map((c) => ({ ...c })) }));
     shapedAnimating = [];
     shapedShake = null;
+    requestDraw();
   }
 
   function animateClear() {
@@ -63,6 +71,7 @@ window.ArrowDrift.ShapedShowcase = (() => {
       const idx = nextFreeIdx >= 0 ? nextFreeIdx : 0;
       const [arrow] = shapedArrows.splice(idx, 1);
       shapedAnimating.push({ arrow, startTime: performance.now() });
+      requestDraw();
       clearTimer = setTimeout(popNext, 260);
     }
 
@@ -102,6 +111,7 @@ window.ArrowDrift.ShapedShowcase = (() => {
       shapedArrows = shapedArrows.filter((a) => a.id !== best.id);
       shapedAnimating.push({ arrow: best, startTime: performance.now() });
       Audio.playTapSweep(1);
+      requestDraw();
       if (shapedArrows.length === 0) {
         Audio.playWinArpeggio();
         clearTimer = setTimeout(() => selectBoard(currentKey), 1100);
@@ -109,10 +119,12 @@ window.ArrowDrift.ShapedShowcase = (() => {
     } else {
       shapedShake = { id: best.id, startTime: performance.now() };
       Audio.playFailBuzz();
+      requestDraw();
     }
   }
 
   function render(now) {
+    rafId = null;
     if (!sCtx) return;
     sCtx.clearRect(0, 0, sW, sH);
 
@@ -165,7 +177,9 @@ window.ArrowDrift.ShapedShowcase = (() => {
       return t < 1;
     });
 
-    requestAnimationFrame(render);
+    if (shapedAnimating.length > 0 || shapedShake !== null) {
+      requestDraw();
+    }
   }
 
   function initTabs() {
@@ -193,11 +207,6 @@ window.ArrowDrift.ShapedShowcase = (() => {
 
     canvas.addEventListener('pointerdown', handlePointerDown);
     document.getElementById('animateShapedBtn')?.addEventListener('click', animateClear);
-
-    if (!rafStarted) {
-      rafStarted = true;
-      requestAnimationFrame(render);
-    }
   }
 
   return { init, resize };

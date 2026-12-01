@@ -18,7 +18,8 @@ window.ArrowDrift.HeroBg = (() => {
   let mouseParX = 0;
   let mouseParY = 0;
   const bgRunners = [];
-  let rafStarted = false;
+  let isVisible = true;
+  let rafId = null;
 
   function spawnRunner() {
     const step = 36;
@@ -56,12 +57,12 @@ window.ArrowDrift.HeroBg = (() => {
   }
 
   function resize() {
-    if (!bgCanvas) return;
+    if (!bgCanvas || window.innerWidth <= 640) return;
     const res = Canvas.setupHiDPI(bgCanvas);
     bgCtx = res.ctx;
     bgW = res.w;
     bgH = res.h;
-    const targetCount = window.innerWidth < 768 ? 5 : 9;
+    const targetCount = window.innerWidth < 1024 ? 5 : 9;
     while (bgRunners.length < targetCount) {
       const runner = spawnRunner();
       runner.progress = Math.random();
@@ -72,40 +73,32 @@ window.ArrowDrift.HeroBg = (() => {
     }
   }
 
+  function startLoop() {
+    if (rafId || !bgCanvas || window.innerWidth <= 640 || document.hidden || !isVisible) return;
+    rafId = requestAnimationFrame(render);
+  }
+
   function render() {
-    if (!bgCtx) return;
-    if (!document.hidden) {
-      bgCtx.clearRect(0, 0, bgW, bgH);
+    rafId = null;
+    if (!bgCtx || window.innerWidth <= 640 || document.hidden || !isVisible) return;
 
-      const step = 36;
-      bgCtx.fillStyle = 'rgba(15, 23, 42, 0.09)';
-      const ox = -mouseParX * 0.4;
-      const oy = -mouseParY * 0.4;
-      for (let x = ((ox % step) + step) % step; x < bgW; x += step) {
-        for (let y = ((oy % step) + step) % step; y < bgH; y += step) {
-          bgCtx.beginPath();
-          bgCtx.arc(x, y, 1.35, 0, Math.PI * 2);
-          bgCtx.fill();
-        }
+    bgCtx.clearRect(0, 0, bgW, bgH);
+    bgRunners.forEach((r, idx) => {
+      r.progress += r.speed;
+      if (r.progress >= 1) {
+        bgRunners[idx] = spawnRunner();
+        return;
       }
+      const alpha = Math.sin(r.progress * Math.PI);
+      const shift = r.progress * 65;
+      const shiftedPts = r.pts.map((p) => ({
+        x: p.x + DIR[r.dir].dc * shift + mouseParX * 0.6,
+        y: p.y + DIR[r.dir].dr * shift + mouseParY * 0.6,
+      }));
+      Canvas.drawRoundedArrow(bgCtx, shiftedPts, r.dir, r.color, 5, 11, alpha);
+    });
 
-      bgRunners.forEach((r, idx) => {
-        r.progress += r.speed;
-        if (r.progress >= 1) {
-          bgRunners[idx] = spawnRunner();
-          return;
-        }
-        const alpha = Math.sin(r.progress * Math.PI);
-        const shift = r.progress * 65;
-        const shiftedPts = r.pts.map((p) => ({
-          x: p.x + DIR[r.dir].dc * shift + mouseParX * 0.6,
-          y: p.y + DIR[r.dir].dr * shift + mouseParY * 0.6,
-        }));
-        Canvas.drawRoundedArrow(bgCtx, shiftedPts, r.dir, r.color, 5, 11, alpha);
-      });
-    }
-
-    requestAnimationFrame(render);
+    rafId = requestAnimationFrame(render);
   }
 
   function init() {
@@ -113,16 +106,23 @@ window.ArrowDrift.HeroBg = (() => {
     if (!bgCanvas) return;
 
     window.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 900) return;
       mouseParX = (e.clientX / window.innerWidth - 0.5) * 14;
       mouseParY = (e.clientY / window.innerHeight - 0.5) * 14;
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) startLoop();
+    });
+
+    Canvas.observeVisibility(bgCanvas, (visible) => {
+      isVisible = visible;
+      if (visible) startLoop();
+    });
+
     resize();
-    if (!rafStarted) {
-      rafStarted = true;
-      requestAnimationFrame(render);
-    }
+    startLoop();
   }
 
-  return { init, resize };
+  return { init, resize: () => { resize(); startLoop(); } };
 })();

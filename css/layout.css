@@ -182,6 +182,8 @@
   align-items: center;
   padding: 56px 0 84px;
   overflow: hidden;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1.3px, transparent 1.3px);
+  background-size: 36px 36px;
 }
 
 #heroBgCanvas {
@@ -200,6 +202,10 @@
   grid-template-columns: 1.08fr 0.92fr;
   gap: 56px;
   align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
 }
 
 .hero-badge {

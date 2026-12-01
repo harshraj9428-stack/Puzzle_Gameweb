@@ -29,7 +29,14 @@ window.ArrowDrift.HeroGame = (() => {
   let hStatus = 'IN_PROGRESS';
   let autoStepTimer = null;
   let autoBlockedDemonstrated = false;
-  let rafStarted = false;
+  let rafId = null;
+  let isVisible = true;
+
+  function requestDraw() {
+    if (!rafId && hCtx && !document.hidden && isVisible) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
 
   function cellCenter(r, c) {
     return { x: (c + 0.5) * hCell, y: (r + 0.5) * hCell };
@@ -111,6 +118,7 @@ window.ArrowDrift.HeroGame = (() => {
 
     resize();
     updateHud();
+    requestDraw();
 
     if (isAutoMode) scheduleAutoStep(850);
   }
@@ -222,6 +230,7 @@ window.ArrowDrift.HeroGame = (() => {
 
       if (!fromAuto) Audio.playTapSweep(hCombo);
       updateHud();
+      requestDraw();
 
       if (hArrows.length === 0) {
         hStatus = 'LEVEL_COMPLETE';
@@ -245,6 +254,7 @@ window.ArrowDrift.HeroGame = (() => {
           : 'Blocked! Clear the arrow in its forward path first.';
       }
       updateHud();
+      requestDraw();
 
       if (hLives === 0 && !fromAuto) {
         hStatus = 'GAME_OVER';
@@ -281,6 +291,7 @@ window.ArrowDrift.HeroGame = (() => {
     hArrows.push(hRemoved.pop());
     hHighlightId = null;
     updateHud();
+    requestDraw();
   }
 
   function hint() {
@@ -293,12 +304,14 @@ window.ArrowDrift.HeroGame = (() => {
       hHints++;
       const st = document.getElementById('phoneStatus');
       if (st) st.textContent = 'Hint active — tap the glowing arrow!';
+      requestDraw();
     }
   }
 
   function toggleGuides() {
     hShowGuides = !hShowGuides;
     document.getElementById('btnHeroGuides')?.classList.toggle('active', hShowGuides);
+    requestDraw();
   }
 
   function toggleSound() {
@@ -311,7 +324,8 @@ window.ArrowDrift.HeroGame = (() => {
   }
 
   function render(now) {
-    if (!hCtx) return;
+    rafId = null;
+    if (!hCtx || document.hidden || !isVisible) return;
     hCtx.clearRect(0, 0, hSize, hSize);
     const puz = HERO_PUZZLES[puzzleIdx];
     const gridN = puz.size;
@@ -429,7 +443,17 @@ window.ArrowDrift.HeroGame = (() => {
       return true;
     });
 
-    requestAnimationFrame(render);
+    const needsNextFrame =
+      hAnimating.length > 0 ||
+      hParticles.length > 0 ||
+      hFloats.length > 0 ||
+      hTapRipples.length > 0 ||
+      hShake !== null ||
+      hHighlightId !== null;
+
+    if (needsNextFrame) {
+      requestDraw();
+    }
   }
 
   function init() {
@@ -476,12 +500,17 @@ window.ArrowDrift.HeroGame = (() => {
       });
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isVisible) requestDraw();
+    });
+
+    Canvas.observeVisibility(canvas, (visible) => {
+      isVisible = visible;
+      if (visible) requestDraw();
+    });
+
     loadPuzzle(0);
-    if (!rafStarted) {
-      rafStarted = true;
-      requestAnimationFrame(render);
-    }
   }
 
-  return { init, resize, playDailySeed };
+  return { init, resize: () => { resize(); requestDraw(); }, playDailySeed };
 })();

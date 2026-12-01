@@ -19,7 +19,7 @@ window.ArrowDrift = window.ArrowDrift || {};
     const items = document.querySelectorAll('.reveal');
     if (!items.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (window.innerWidth <= 768 || !('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('visible'));
       return;
     }
@@ -33,12 +33,13 @@ window.ArrowDrift = window.ArrowDrift || {};
           }
         });
       },
-      { threshold: 0.12 }
+      { rootMargin: '60px 0px', threshold: 0.04 }
     );
     items.forEach((el) => obs.observe(el));
   }
 
   function initPhoneTilt() {
+    if (window.ArrowDrift.Canvas?.isCoarsePointer()) return;
     const phoneStage = document.getElementById('phoneStage');
     const phoneTilt = document.getElementById('phoneTiltWrap');
     if (!phoneStage || !phoneTilt) return;
