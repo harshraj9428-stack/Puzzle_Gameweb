@@ -8,9 +8,9 @@ window.ArrowDrift.CONFIG = {
   apkFileName: 'app-release.apk',
   apkVersion: '1.0.0',
   packageId: 'com.fiffy.arrow_puzzle',
-  apkSizeBytes: 1592008,
-  apkSizeLabel: '1.52 MB',
-  apkSha256: 'ADF8D9FD10CE58FB926F9A9D3D1151576AF826C09AEEF5BC53145A1FB1928B6B',
+  apkSizeBytes: 1608392,
+  apkSizeLabel: '1.53 MB',
+  apkSha256: 'F50216DAD9950F1DB927F071DD83FAC7E52484264B24A22EBA3E402F9703733B',
 };
 
 window.ArrowDrift.DIR = {
